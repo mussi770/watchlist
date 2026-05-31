@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מעקב מדדים | ניירות ערך</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #003366;
+      --navy-dark: #002244;
+      --navy-light: #004080;
+      --card-bg: #0a1a2e;
+      --row-bg: #0d1f35;
+      --row-hover: #112540;
+      --border: #1a3a5c;
+      --text: #e8f0fe;
+      --muted: #7a9cc4;
+      --green: #00c853;
+      --green-dim: #00c85322;
+      --red: #ff3b3b;
+      --red-dim: #ff3b3b22;
+      --accent: #3a8dff;
+      --gold: #ffd600;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Heebo', sans-serif;
+      background: #060f1d;
+      color: var(--text);
+      direction: rtl;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--navy);
+      padding: 0 1.5rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--navy-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: #fff;
+    }
+
+    .logo-sub {
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 6px var(--green);
+      animation: blink 1.4s infinite;
+    }
+
+    .dot.closed { background: var(--red); box-shadow: 0 0 6px var(--red); animation: none; }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+
+    #clock {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.5px;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    /* ── SUMMARY CARDS ── */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .summary-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .summary-card .label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.4rem;
+    }
+
+    .summary-card .value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .summary-card .value.up { color: var(--green); }
+    .summary-card .value.down { color: var(--red); }
+    .summary-card .value.neutral { color: var(--text); }
+    .summary-card .value.accent { color: var(--accent); }
+
+    .market-status-card .value {
+      font-size: 0.9rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .market-status-card .value.open {
+      color: var(--green);
+      background: var(--green-dim);
+    }
+
+    .market-status-card .value.closed {
+      color: var(--red);
+      background: var(--red-dim);
+    }
+
+    /* ── TOOLBAR ── */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    #last-updated {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .btn-refresh {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--navy);
+      border: 1px solid var(--navy-light);
+      color: #fff;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-refresh:hover { background: var(--navy-light); }
+    .btn-refresh:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-refresh svg {
+      width: 14px;
+      height: 14px;
+      transition: transform 0.3s;
+    }
+
+    .btn-refresh.spinning svg {
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ── TABLE ── */
+    .table-wrapper {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .table-header {
+      display: grid;
+      grid-template-columns: 1fr 130px 120px 100px;
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stock-row {
+      display: grid;
+      grid-template-columns: 1fr 130px 120px 100px;
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+      border-right: 4px solid transparent;
+      transition: background 0.15s, border-color 0.3s;
+      cursor: default;
+    }
+
+    .stock-row:last-child { border-bottom: none; }
+    .stock-row:hover { background: var(--row-hover); }
+    .stock-row.positive { border-right-color: var(--green); }
+    .stock-row.negative { border-right-color: var(--red); }
+    .stock-row.loading { opacity: 0.4; }
+
+    .stock-name-wrap { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+
+    .stock-name {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 0.18rem 0.5rem;
+      border-radius: 4px;
+      background: rgba(58,141,255,0.15);
+      color: var(--accent);
+      border: 1px solid rgba(58,141,255,0.25);
+      white-space: nowrap;
+    }
+
+    .col-price {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      direction: ltr;
+      text-align: left;
+    }
+
+    .col-price .currency {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-left: 2px;
+    }
+
+    .col-change { display: flex; align-items: center; gap: 0.4rem; }
+
+    .change-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .change-badge.up {
+      background: var(--green-dim);
+      color: var(--green);
+      border: 1px solid rgba(0,200,83,0.3);
+    }
+
+    .change-badge.down {
+      background: var(--red-dim);
+      color: var(--red);
+      border: 1px solid rgba(255,59,59,0.3);
+    }
+
+    .change-badge.flat {
+      background: rgba(122,156,196,0.1);
+      color: var(--muted);
+      border: 1px solid rgba(122,156,196,0.2);
+    }
+
+    .col-action { display: flex; justify-content: flex-end; }
+
+    .btn-tase {
+      font-family: 'Heebo', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.35rem 0.6rem;
+      border-radius: 7px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-tase:hover {
+      background: var(--navy);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ── SKELETON ── */
+    .skeleton {
+      background: linear-gradient(90deg, var(--border) 25%, #1e3a5c 50%, var(--border) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite;
+      border-radius: 4px;
+      height: 16px;
+      display: inline-block;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* ── ERROR ── */
+    .error-banner {
+      background: rgba(255,59,59,0.1);
+      border: 1px solid rgba(255,59,59,0.3);
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      color: var(--red);
+      font-size: 0.83rem;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    /* ── DISCLAIMER ── */
+    footer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1rem 2rem;
+    }
+
+    .disclaimer {
+      font-size: 0.7rem;
+      color: #3a5a7a;
+      text-align: center;
+      line-height: 1.6;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .summary-strip { grid-template-columns: repeat(2, 1fr); }
+
+      .table-header { grid-template-columns: 1fr 90px 80px; }
+      .table-header .col-action-h { display: none; }
+
+      .stock-row { grid-template-columns: 1fr 90px 80px; }
+      .col-action { display: none; }
+
+      .stock-name { font-size: 0.82rem; }
+      .col-price { font-size: 0.92rem; }
+    }
+
+    @media (max-width: 400px) {
+      .summary-strip { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      header { padding: 0 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-right">
+    <div>
+      <div class="logo-text">📊 מעקב מדדים</div>
+      <div class="logo-sub">ניירות ערך — בורסת תל אביב</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:0.75rem;">
+    <div class="status-pill">
+      <div class="dot" id="market-dot"></div>
+      <span id="market-label">בודק...</span>
+    </div>
+    <div id="clock">--:--:--</div>
+  </div>
+</header>
+
+<main>
+
+  <div class="summary-strip">
+    <div class="summary-card">
+      <div class="label">סה"כ ניירות</div>
+      <div class="value accent" id="sum-total">5</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">עולים היום</div>
+      <div class="value up" id="sum-up">—</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">יורדים היום</div>
+      <div class="value down" id="sum-down">—</div>
+    </div>
+    <div class="summary-card market-status-card">
+      <div class="label">מצב שוק</div>
+      <div class="value" id="sum-market">—</div>
+    </div>
+  </div>
+
+  <div class="error-banner" id="error-banner">⚠️ שגיאה בטעינת נתונים — נסה לרענן</div>
+
+  <div class="toolbar">
+    <span class="section-title">עדכון אחרון: <span id="last-updated">—</span></span>
+    <div class="toolbar-right">
+      <span style="font-size:0.68rem;color:#3a5a7a;">עיכוב עד 15 דקות</span>
+      <button class="btn-refresh" id="btn-refresh" onclick="fetchAll()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
+          <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+        </svg>
+        רענן
+      </button>
+    </div>
+  </div>
+
+  <div class="table-wrapper">
+    <div class="table-header">
+      <div>נייר ערך</div>
+      <div style="text-align:left;direction:ltr;">מחיר (₪)</div>
+      <div>שינוי יומי</div>
+      <div class="col-action-h" style="text-align:left;">קישור</div>
+    </div>
+    <div id="stock-list">
+      <!-- rows injected by JS -->
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="disclaimer">
+    המידע המוצג באתר זה מתקבל מ-Yahoo Finance ועשוי להיות מעוכב עד 15 דקות. האתר אינו מהווה ייעוץ השקעות, שיווק השקעות או המלצה לביצוע עסקה. המידע מוצג למטרות מעקב בלבד. ביצוע עסקאות בניירות ערך כרוך בסיכון הפסד. אין להסתמך על המידע המוצג ללא ייעוץ מוסמך.
+    <br>© 2024 — נבנה לשימוש אישי בלבד
+  </div>
+</footer>
+
+<script>
+  const TICKERS = [
+    { symbol: '5140561.TA', name: 'הראל תעשיות ביטחוניות', tag: 'ביטחון',         taseId: '5140561' },
+    { symbol: '5134549.TA', name: 'MTF Nasdaq 100 מגדל',    tag: 'נאסד"ק',         taseId: '5134549' },
+    { symbol: '1168723.TA', name: 'MTF אנרגיה מתחדשת',     tag: 'אנרגיה ירוקה',   taseId: '1168723' },
+    { symbol: '5109889.TA', name: 'MTF מגדל ת"א 125',       tag: 'ת"א 125',        taseId: '5109889' },
+    { symbol: '1159250.TA', name: 'iShares Core S&P 500',   tag: 'S&P 500',        taseId: '1159250' },
+  ];
+
+  const TASE_URL = id => `https://www.tase.co.il/he/market_data/security/${id}/major-data`;
+
+  // ── CLOCK & MARKET HOURS ──────────────────────────────────────────────────
+
+  function isMarketOpen() {
+    // Israel time (UTC+3 in summer / UTC+2 in winter – use Intl)
+    const now = new Date();
+    const ilStr = now.toLocaleString('en-US', { timeZone: 'Asia/Jerusalem' });
+    const il = new Date(ilStr);
+    const day = il.getDay(); // 0=Sun,1=Mon,...,6=Sat
+    const h = il.getHours(), m = il.getMinutes();
+    const mins = h * 60 + m;
+    // Sun-Thu (0–4), 09:59–17:25
+    return day >= 0 && day <= 4 && mins >= 599 && mins <= 1045;
+  }
+
+  function updateClock() {
+    const now = new Date();
+    const ilStr = now.toLocaleString('en-US', {
+      timeZone: 'Asia/Jerusalem',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+    });
+    document.getElementById('clock').textContent = ilStr;
+
+    const open = isMarketOpen();
+    const dot = document.getElementById('market-dot');
+    const label = document.getElementById('market-label');
+    const sumMarket = document.getElementById('sum-market');
+
+    dot.className = 'dot' + (open ? '' : ' closed');
+    label.textContent = open ? 'שוק פתוח' : 'שוק סגור';
+
+    sumMarket.textContent = open ? 'פתוח' : 'סגור';
+    sumMarket.className = 'value ' + (open ? 'open' : 'closed');
+  }
+
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  // ── RENDER SKELETON ───────────────────────────────────────────────────────
+
+  function renderSkeleton() {
+    const list = document.getElementById('stock-list');
+    list.innerHTML = TICKERS.map(t => `
+      <div class="stock-row loading" id="row-${t.taseId}">
+        <div class="stock-name-wrap">
+          <span class="stock-name">${t.name}</span>
+          <span class="tag">${t.tag}</span>
+        </div>
+        <div class="col-price"><span class="skeleton" style="width:70px;"></span></div>
+        <div class="col-change"><span class="skeleton" style="width:60px;"></span></div>
+        <div class="col-action">
+          <a href="${TASE_URL(t.taseId)}" target="_blank" rel="noopener" class="btn-tase">TASE ↗</a>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ── FETCH DATA ────────────────────────────────────────────────────────────
+
+  const PROXIES = [
+    url => `https://corsproxy.io/?url=${encodeURIComponent(url)}`,
+    url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+    url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
+  ];
+
+  async function fetchWithProxy(apiUrl) {
+    // Try direct first (sometimes works with no-cors-compatible endpoints)
+    for (let i = 0; i < PROXIES.length; i++) {
+      const proxied = PROXIES[i](apiUrl);
+      try {
+        const res = await fetch(proxied, { signal: AbortSignal.timeout(8000) });
+        if (res.ok) {
+          const text = await res.text();
+          return JSON.parse(text);
+        }
+      } catch (e) {
+        // try next proxy
+      }
+    }
+    throw new Error('All proxies failed');
+  }
+
+  async function fetchQuote(symbol) {
+    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=1d&includePrePost=false`;
+    const data = await fetchWithProxy(url);
+    const meta = data?.chart?.result?.[0]?.meta;
+    if (!meta) throw new Error('No meta');
+    return {
+      price: meta.regularMarketPrice,
+      prevClose: meta.chartPreviousClose || meta.regularMarketPreviousClose,
+      change: meta.regularMarketPrice - (meta.chartPreviousClose || meta.regularMarketPreviousClose),
+      changePct: ((meta.regularMarketPrice - (meta.chartPreviousClose || meta.regularMarketPreviousClose)) / (meta.chartPreviousClose || meta.regularMarketPreviousClose)) * 100,
+    };
+  }
+
+  // ── RENDER ROW ────────────────────────────────────────────────────────────
+
+  function renderRow(ticker, quote) {
+    const row = document.getElementById(`row-${ticker.taseId}`);
+    if (!row) return;
+
+    const dir = quote.changePct > 0.05 ? 'positive' : quote.changePct < -0.05 ? 'negative' : 'flat';
+    const badgeClass = dir === 'positive' ? 'up' : dir === 'negative' ? 'down' : 'flat';
+    const sign = quote.changePct >= 0 ? '+' : '';
+
+    row.className = `stock-row ${dir === 'flat' ? '' : dir}`;
+    row.innerHTML = `
+      <div class="stock-name-wrap">
+        <span class="stock-name">${ticker.name}</span>
+        <span class="tag">${ticker.tag}</span>
+      </div>
+      <div class="col-price">
+        <span class="currency">₪</span>${quote.price.toLocaleString('he-IL', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+      </div>
+      <div class="col-change">
+        <span class="change-badge ${badgeClass}">${sign}${quote.changePct.toFixed(2)}%</span>
+        <span style="font-size:0.72rem;color:var(--muted);direction:ltr;">${sign}${quote.change.toFixed(2)}</span>
+      </div>
+      <div class="col-action">
+        <a href="${TASE_URL(ticker.taseId)}" target="_blank" rel="noopener" class="btn-tase">TASE ↗</a>
+      </div>
+    `;
+  }
+
+  function renderError(ticker) {
+    const row = document.getElementById(`row-${ticker.taseId}`);
+    if (!row) return;
+    row.className = 'stock-row';
+    row.querySelector('.col-price').innerHTML = '<span style="color:var(--muted);font-size:0.8rem;">שגיאה</span>';
+    row.querySelector('.col-change').innerHTML = '<span style="color:var(--muted);">—</span>';
+  }
+
+  // ── MAIN FETCH ────────────────────────────────────────────────────────────
+
+  async function fetchAll() {
+    const btn = document.getElementById('btn-refresh');
+    btn.disabled = true;
+    btn.classList.add('spinning');
+    document.getElementById('error-banner').style.display = 'none';
+
+    renderSkeleton();
+
+    let up = 0, down = 0, errors = 0;
+
+    await Promise.allSettled(
+      TICKERS.map(async ticker => {
+        try {
+          const quote = await fetchQuote(ticker.symbol);
+          renderRow(ticker, quote);
+          if (quote.changePct > 0.05) up++;
+          else if (quote.changePct < -0.05) down++;
+        } catch (e) {
+          renderError(ticker);
+          errors++;
+        }
+      })
+    );
+
+    document.getElementById('sum-up').textContent = up;
+    document.getElementById('sum-down').textContent = down;
+
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    document.getElementById('last-updated').textContent = timeStr;
+
+    if (errors > 0) {
+      document.getElementById('error-banner').style.display = 'block';
+      document.getElementById('error-banner').textContent = `⚠️ ${errors} מתוך ${TICKERS.length} ניירות לא נטענו — ייתכן עיכוב בשרת. לחץ רענן לנסות שוב.`;
+    }
+
+    btn.disabled = false;
+    btn.classList.remove('spinning');
+  }
+
+  // ── INIT ──────────────────────────────────────────────────────────────────
+  renderSkeleton();
+  fetchAll();
+
+  // Auto-refresh every 5 minutes
+  setInterval(fetchAll, 5 * 60 * 1000);
+</script>
+</body>
+</html>
