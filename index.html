@@ -38,43 +38,31 @@
   .topnav {
     background: var(--navy);
     height: var(--header-h);
-    display: flex;
-    align-items: center;
-    padding: 0 24px;
-    gap: 16px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    display: flex; align-items: center;
+    padding: 0 24px; gap: 16px;
+    position: sticky; top: 0; z-index: 100;
     box-shadow: 0 2px 8px rgba(0,0,0,0.18);
   }
 
-  .logo {
-    display: flex; align-items: center; gap: 10px;
-    color: white; font-weight: 800; font-size: 18px; letter-spacing: -0.3px;
-  }
-
+  .logo { display: flex; align-items: center; gap: 10px; color: white; font-weight: 800; font-size: 18px; }
   .logo-icon {
     width: 32px; height: 32px;
-    background: var(--blue-accent);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 16px;
+    background: var(--blue-accent); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
   }
 
   .nav-divider { width: 1px; height: 28px; background: rgba(255,255,255,0.2); margin: 0 4px; }
-  .nav-label   { color: rgba(255,255,255,0.65); font-size: 13px; font-weight: 400; }
+  .nav-label   { color: rgba(255,255,255,0.65); font-size: 13px; }
   .nav-spacer  { flex: 1; }
 
   .nav-time {
-    color: rgba(255,255,255,0.75);
-    font-size: 13px; font-weight: 500;
     display: flex; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.8); font-size: 13px; font-weight: 500;
   }
 
   .live-dot {
     width: 8px; height: 8px; border-radius: 50%;
-    background: #22c55e;
-    box-shadow: 0 0 6px #22c55e;
+    background: #22c55e; box-shadow: 0 0 6px #22c55e;
     animation: blink 1.8s ease-in-out infinite;
   }
   .live-dot.closed { background: #ef4444; box-shadow: 0 0 6px #ef4444; animation: none; }
@@ -82,8 +70,7 @@
   .market-badge {
     font-size: 11px; font-weight: 600;
     padding: 3px 9px; border-radius: 12px;
-    background: rgba(34,197,94,0.18);
-    color: #4ade80;
+    background: rgba(34,197,94,0.18); color: #4ade80;
     border: 1px solid rgba(34,197,94,0.3);
   }
   .market-badge.closed { background: rgba(239,68,68,0.15); color: #f87171; border-color: rgba(239,68,68,0.3); }
@@ -92,47 +79,32 @@
   .main { max-width: 860px; margin: 0 auto; padding: 28px 20px 48px; }
 
   /* ── PAGE HEADER ── */
-  .page-header {
-    display: flex; align-items: flex-end;
-    justify-content: space-between;
-    margin-bottom: 24px;
-  }
-
-  .page-title { font-size: 22px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
-  .page-sub   { font-size: 13px; color: var(--text-light); }
+  .page-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 24px; }
+  .page-title  { font-size: 22px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+  .page-sub    { font-size: 13px; color: var(--text-light); }
 
   .refresh-btn {
     display: flex; align-items: center; gap: 7px;
     background: var(--navy); color: white; border: none;
     padding: 10px 20px; border-radius: 8px;
-    font-family: 'Heebo', sans-serif;
-    font-size: 14px; font-weight: 600;
-    cursor: pointer;
-    transition: background 0.15s, transform 0.1s;
+    font-family: 'Heebo', sans-serif; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: background 0.15s, transform 0.1s;
   }
-  .refresh-btn:hover  { background: var(--navy-light); }
-  .refresh-btn:active { transform: scale(0.97); }
+  .refresh-btn:hover   { background: var(--navy-light); }
+  .refresh-btn:active  { transform: scale(0.97); }
   .refresh-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
   .spin { display: inline-block; font-size: 16px; line-height: 1; }
   .spin.active { animation: spin 0.9s linear infinite; }
 
   /* ── SUMMARY STRIP ── */
-  .summary-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-bottom: 24px;
-  }
+  .summary-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
 
   .sum-card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px;
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px;
     display: flex; flex-direction: column; gap: 5px;
   }
-
   .sum-label { font-size: 11px; color: var(--text-light); font-weight: 500; text-transform: uppercase; letter-spacing: 0.4px; }
   .sum-value { font-size: 26px; font-weight: 800; color: var(--navy); }
   .sum-value.green { color: var(--green); }
@@ -141,53 +113,35 @@
 
   /* ── TABLE HEADER ── */
   .table-header {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 100px;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 100px;
     padding: 10px 16px;
-    font-size: 11px; font-weight: 700;
-    color: var(--text-light);
+    font-size: 11px; font-weight: 700; color: var(--text-light);
     text-transform: uppercase; letter-spacing: 0.5px;
-    border-bottom: 2px solid var(--navy);
-    margin-bottom: 4px;
+    border-bottom: 2px solid var(--navy); margin-bottom: 4px;
   }
 
   /* ── SECURITY ROWS ── */
   .securities-list { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
 
   .security-row {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-right: 4px solid transparent;
-    border-radius: 8px;
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 100px;
-    align-items: center;
-    padding: 14px 16px;
-    text-decoration: none;
-    color: inherit;
+    background: var(--white); border: 1px solid var(--border);
+    border-right: 4px solid transparent; border-radius: 8px;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 100px;
+    align-items: center; padding: 14px 16px;
+    text-decoration: none; color: inherit;
     transition: border-color 0.15s, box-shadow 0.15s, background 0.1s;
     animation: rowIn 0.3s ease both;
   }
-
-  .security-row:hover {
-    border-color: var(--blue-accent);
-    box-shadow: 0 2px 12px rgba(0,51,102,0.1);
-    background: #f8faff;
-  }
-
+  .security-row:hover { border-color: var(--blue-accent); box-shadow: 0 2px 12px rgba(0,51,102,0.1); background: #f8faff; }
   .security-row.positive { border-right-color: var(--green); }
   .security-row.negative { border-right-color: var(--red); }
 
   .sec-name { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; line-height: 1.3; }
-
-  .sec-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
   .sec-sub  { font-size: 11px; color: var(--text-light); margin-top: 2px; }
 
   .sec-tag {
     font-size: 10px; font-weight: 700;
-    padding: 2px 8px; border-radius: 4px;
-    letter-spacing: 0.2px; white-space: nowrap;
+    padding: 2px 8px; border-radius: 4px; letter-spacing: 0.2px; white-space: nowrap;
   }
   .tag-defense { background: #fff3e0; color: #e65100; }
   .tag-tech    { background: #e3f2fd; color: #0277bd; }
@@ -195,13 +149,12 @@
   .tag-sp500   { background: #fce4ec; color: #c62828; }
   .tag-energy  { background: #f3e5f5; color: #6a1b9a; }
 
-  /* price */
-  .col-price { direction: ltr; text-align: left; }
+  .col-price  { direction: ltr; text-align: left; }
+  .col-change { direction: ltr; text-align: left; }
+  .col-action { direction: ltr; text-align: left; }
+
   .price-value    { font-size: 16px; font-weight: 700; color: var(--text); }
   .price-currency { font-size: 12px; color: var(--text-light); font-weight: 400; }
-
-  /* change */
-  .col-change { direction: ltr; text-align: left; }
 
   .change-badge {
     display: inline-flex; align-items: center; gap: 4px;
@@ -215,45 +168,31 @@
 
   .abs-change { font-size: 11px; color: var(--text-light); margin-top: 3px; direction: ltr; }
 
-  /* action */
-  .col-action { direction: ltr; text-align: left; }
-
   .tase-btn {
     display: inline-flex; align-items: center; gap: 5px;
     font-size: 12px; color: var(--blue-accent); font-weight: 600;
-    padding: 6px 11px;
-    border: 1px solid var(--blue-accent);
-    border-radius: 6px;
-    text-decoration: none;
-    transition: background 0.15s, color 0.15s;
-    white-space: nowrap;
+    padding: 6px 11px; border: 1px solid var(--blue-accent); border-radius: 6px;
+    text-decoration: none; transition: background 0.15s, color 0.15s; white-space: nowrap;
   }
   .tase-btn:hover { background: var(--blue-accent); color: white; }
 
-  /* loading/error states */
   .state-loading { font-size: 13px; color: var(--text-light); }
   .state-error   { font-size: 12px; color: var(--red); font-weight: 600; }
 
-  /* ── ERROR BANNER ── */
-  .error-banner {
-    display: none;
-    background: #fdecea;
-    border: 1px solid #f5c6c3;
-    border-radius: 8px;
-    padding: 12px 16px;
-    font-size: 13px;
-    color: var(--red);
-    margin-bottom: 16px;
-    line-height: 1.5;
+  /* ── ERROR / INFO BANNERS ── */
+  .info-banner {
+    display: flex; align-items: flex-start; gap: 10px;
+    border-radius: 8px; padding: 12px 16px;
+    font-size: 13px; line-height: 1.5; margin-bottom: 16px;
   }
+  .info-banner.error { background: #fdecea; border: 1px solid #f5c6c3; color: var(--red); display: none; }
+  .info-banner.stale { background: #fff8e1; border: 1px solid #ffe082; color: #7b5800; display: none; }
 
-  /* ── FOOTER NOTE ── */
+  /* ── FOOTER ── */
   .footer-note {
     display: flex; align-items: flex-start; gap: 10px;
-    background: #eef3fb;
-    border: 1px solid #c8d8f0;
-    border-radius: 8px;
-    padding: 12px 16px;
+    background: #eef3fb; border: 1px solid #c8d8f0;
+    border-radius: 8px; padding: 12px 16px;
     font-size: 12px; color: var(--text-mid); line-height: 1.6;
   }
   .note-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
@@ -261,11 +200,8 @@
   .footer-note a:hover { text-decoration: underline; }
 
   /* ── ANIMATIONS ── */
-  @keyframes rowIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes spin  { to { transform: rotate(360deg); } }
+  @keyframes rowIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes spin  { to{transform:rotate(360deg)} }
   @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
 
   /* ── RESPONSIVE ── */
@@ -281,7 +217,6 @@
 </head>
 <body>
 
-<!-- TOP NAV -->
 <nav class="topnav">
   <div class="logo">
     <div class="logo-icon">📈</div>
@@ -297,7 +232,6 @@
   </div>
 </nav>
 
-<!-- MAIN -->
 <div class="main">
 
   <div class="page-header">
@@ -305,7 +239,7 @@
       <div class="page-title">תיק המעקב שלי</div>
       <div class="page-sub" id="lastUpdate">טוען נתונים...</div>
     </div>
-    <button class="refresh-btn" id="refreshBtn" onclick="fetchAll()">
+    <button class="refresh-btn" id="refreshBtn" onclick="loadData()">
       <span class="spin" id="spinIcon">↻</span>
       רענן
     </button>
@@ -330,7 +264,8 @@
     </div>
   </div>
 
-  <div class="error-banner" id="errorBanner"></div>
+  <div class="info-banner error" id="errorBanner">⚠️ לא ניתן לטעון נתונים כרגע — נסה לרענן.</div>
+  <div class="info-banner stale" id="staleBanner">⏱ הנתונים ישנים יחסית — העדכון האוטומטי יגיע תוך דקות.</div>
 
   <div class="table-header">
     <div>נייר ערך</div>
@@ -344,8 +279,8 @@
   <div class="footer-note">
     <div class="note-icon">ℹ️</div>
     <div>
-      הנתונים מגיעים דרך Yahoo Finance ועשויים להיות מעוכבים עד 15 דקות.
-      לחיצה על כל שורה פותחת את נייר הערך ישירות ב<a href="https://market.tase.co.il" target="_blank">אתר הבורסה</a> לנתונים בזמן אמת.
+      הנתונים מתעדכנים אוטומטית כל 15 דקות על ידי GitHub Actions.
+      לחיצה על כל שורה פותחת את נייר הערך ב<a href="https://market.tase.co.il" target="_blank">אתר הבורסה</a> לנתונים בזמן אמת.
       אין באמור המלצת השקעה.
     </div>
   </div>
@@ -355,43 +290,33 @@
 <script>
 const SECURITIES = [
   {
-    id: '5140561', yahoo: '5140561.TA',
-    name: 'הראל — תעשיות ביטחוניות ארה"ב וישראל',
-    sub: 'מנוטרלת מט"ח',
-    tagClass: 'tag-defense', tagLabel: 'ביטחון',
+    id: '5140561.TA', name: 'הראל — תעשיות ביטחוניות ארה"ב וישראל',
+    sub: 'מנוטרלת מט"ח', tagClass: 'tag-defense', tagLabel: 'ביטחון',
     tase: 'https://market.tase.co.il/he/market_data/security/5140561/major_data'
   },
   {
-    id: '5134549', yahoo: '5134549.TA',
-    name: 'MTF — Nasdaq 100 מגדל',
-    sub: 'מנוטרלת מט"ח · מגדל',
-    tagClass: 'tag-tech', tagLabel: 'נאסד"ק',
+    id: '5134549.TA', name: 'MTF — Nasdaq 100 מגדל',
+    sub: 'מנוטרלת מט"ח · מגדל', tagClass: 'tag-tech', tagLabel: 'נאסד"ק',
     tase: 'https://market.tase.co.il/he/market_data/security/5134549/major_data'
   },
   {
-    id: '1168723', yahoo: '1168723.TA',
-    name: 'MTF — אנרגיה מתחדשת ישראל',
-    sub: 'מדד אנרגיה מתחדשת',
-    tagClass: 'tag-energy', tagLabel: 'אנרגיה ירוקה',
+    id: '1168723.TA', name: 'MTF — אנרגיה מתחדשת ישראל',
+    sub: 'מדד אנרגיה מתחדשת', tagClass: 'tag-energy', tagLabel: 'אנרגיה ירוקה',
     tase: 'https://market.tase.co.il/he/market_data/security/1168723/major_data'
   },
   {
-    id: '5109889', yahoo: '5109889.TA',
-    name: 'MTF מגדל — ת"א 125',
-    sub: '125 חברות גדולות בישראל',
-    tagClass: 'tag-israel', tagLabel: 'ת"א 125',
+    id: '5109889.TA', name: 'MTF מגדל — ת"א 125',
+    sub: '125 חברות גדולות בישראל', tagClass: 'tag-israel', tagLabel: 'ת"א 125',
     tase: 'https://market.tase.co.il/he/market_data/security/5109889/major_data'
   },
   {
-    id: '1159250', yahoo: '1159250.TA',
-    name: 'iShares Core S&P 500 UCITS ETF',
-    sub: 'קרן אירית · נסחרת בת"א',
-    tagClass: 'tag-sp500', tagLabel: 'S&P 500',
+    id: '1159250.TA', name: 'iShares Core S&P 500 UCITS ETF',
+    sub: 'קרן אירית · נסחרת בת"א', tagClass: 'tag-sp500', tagLabel: 'S&P 500',
     tase: 'https://market.tase.co.il/he/market_data/security/1159250/major_data'
   }
 ];
 
-// ── CLOCK & MARKET ─────────────────────────────────────────────────────────
+// ── CLOCK ─────────────────────────────────────────────────────────────────
 function isMarketOpen() {
   const il = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jerusalem' }));
   const day = il.getDay(), mins = il.getHours() * 60 + il.getMinutes();
@@ -399,89 +324,36 @@ function isMarketOpen() {
 }
 
 function clockTick() {
-  const timeStr = new Date().toLocaleTimeString('he-IL', {
+  const t = new Date().toLocaleTimeString('he-IL', {
     timeZone: 'Asia/Jerusalem', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
   });
-  document.getElementById('clockTime').textContent = timeStr;
+  document.getElementById('clockTime').textContent = t;
 
   const open = isMarketOpen();
-  document.getElementById('liveDot').className   = 'live-dot' + (open ? '' : ' closed');
-  document.getElementById('marketBadge').className = 'market-badge' + (open ? '' : ' closed');
-  document.getElementById('marketBadge').textContent = open ? 'שוק פתוח' : 'שוק סגור';
+  document.getElementById('liveDot').className = 'live-dot' + (open ? '' : ' closed');
+  const badge = document.getElementById('marketBadge');
+  badge.className   = 'market-badge' + (open ? '' : ' closed');
+  badge.textContent = open ? 'שוק פתוח' : 'שוק סגור';
 
   const ms = document.getElementById('marketStatus');
-  ms.textContent  = open ? '🟢 בורסה פתוחה' : '🔴 בורסה סגורה';
-  ms.style.color  = open ? 'var(--green)' : 'var(--red)';
+  ms.textContent = open ? '🟢 בורסה פתוחה' : '🔴 בורסה סגורה';
+  ms.style.color = open ? 'var(--green)' : 'var(--red)';
 }
 setInterval(clockTick, 1000);
 clockTick();
 
-// ── FETCH WITH FALLBACK PROXIES ────────────────────────────────────────────
-async function timedFetch(url, ms) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), ms);
-  try {
-    const res = await fetch(url, { signal: ctrl.signal });
-    clearTimeout(timer);
-    return res;
-  } catch (e) {
-    clearTimeout(timer);
-    throw e;
-  }
-}
-
-function makeProxies(apiUrl) {
-  const enc = encodeURIComponent(apiUrl);
-  return [
-    // direct (works when no CORS restriction)
-    apiUrl,
-    // corsproxy.io — URL goes right after "?"
-    `https://corsproxy.io/?${enc}`,
-    // allorigins raw
-    `https://api.allorigins.win/raw?url=${enc}`,
-    // thingproxy (no encoding needed)
-    `https://thingproxy.freeboard.io/fetch/${apiUrl}`,
-    // codetabs
-    `https://api.codetabs.com/v1/proxy?quest=${enc}`,
-  ];
-}
-
-async function fetchQuote(yahoo) {
-  const apiUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahoo)}?interval=1d&range=2d&includePrePost=false`;
-  const proxies = makeProxies(apiUrl);
-
-  for (const url of proxies) {
-    try {
-      const res = await timedFetch(url, 9000);
-      if (!res.ok) continue;
-      const text = await res.text();
-      const json = JSON.parse(text);
-      const meta = json?.chart?.result?.[0]?.meta;
-      if (!meta?.regularMarketPrice) continue;
-      const price    = meta.regularMarketPrice;
-      const prevClose = meta.chartPreviousClose ?? meta.regularMarketPreviousClose ?? price;
-      const change   = price - prevClose;
-      const pct      = prevClose ? (change / prevClose) * 100 : 0;
-      return { price, change, pct };
-    } catch (_) { /* try next */ }
-  }
-  throw new Error('all sources failed');
-}
-
-// ── RENDER ─────────────────────────────────────────────────────────────────
-const quotes = {};   // id → {price, change, pct} | {error:true}
-
-function renderList() {
+// ── RENDER ────────────────────────────────────────────────────────────────
+function renderList(stocks) {
   const list = document.getElementById('list');
   list.innerHTML = '';
   let up = 0, down = 0;
 
   SECURITIES.forEach((sec, i) => {
-    const q   = quotes[sec.id];
+    const q   = stocks ? stocks[sec.id] : null;
     const row = document.createElement('a');
-    row.href   = sec.tase;
-    row.target = '_blank';
-    row.rel    = 'noopener noreferrer';
+    row.href      = sec.tase;
+    row.target    = '_blank';
+    row.rel       = 'noopener noreferrer';
     row.className = 'security-row';
     row.style.animationDelay = `${i * 0.06}s`;
 
@@ -489,88 +361,88 @@ function renderList() {
     let changeHtml = '<span class="change-badge neutral">—</span>';
     let absHtml    = '';
 
-    if (q && q.price !== undefined) {
+    if (q && !q.error && q.price) {
       const dir   = q.pct > 0.05 ? 'positive' : q.pct < -0.05 ? 'negative' : 'neutral';
       const arrow = q.pct > 0.05 ? '▲' : q.pct < -0.05 ? '▼' : '';
       const sign  = q.change >= 0 ? '+' : '';
-      if (q.pct > 0.05) { up++;   row.classList.add('positive'); }
-      else if (q.pct < -0.05) { down++; row.classList.add('negative'); }
+      if (q.pct > 0.05)  { up++;   row.classList.add('positive'); }
+      if (q.pct < -0.05) { down++; row.classList.add('negative'); }
 
       priceHtml  = `<span class="price-value">${q.price.toLocaleString('he-IL',{minimumFractionDigits:2,maximumFractionDigits:2})}</span> <span class="price-currency">₪</span>`;
       changeHtml = `<span class="change-badge ${dir}">${arrow} ${Math.abs(q.pct).toFixed(2)}%</span>`;
       absHtml    = `<div class="abs-change">${sign}${q.change.toFixed(2)} ₪</div>`;
     } else if (q && q.error) {
-      priceHtml  = '<span class="state-error">לא נטען</span>';
-      changeHtml = '<span class="change-badge neutral">—</span>';
+      priceHtml = '<span class="state-error">לא זמין</span>';
     }
 
     row.innerHTML = `
       <div>
         <div class="sec-name">${sec.name}</div>
-        <div class="sec-meta">
-          <span class="sec-tag ${sec.tagClass}">${sec.tagLabel}</span>
-        </div>
+        <div style="margin-bottom:2px"><span class="sec-tag ${sec.tagClass}">${sec.tagLabel}</span></div>
         <div class="sec-sub">${sec.sub}</div>
       </div>
       <div class="col-price">${priceHtml}</div>
       <div class="col-change">${changeHtml}${absHtml}</div>
       <div class="col-action">
-        <a class="tase-btn" href="${sec.tase}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
-          TASE ↗
-        </a>
+        <a class="tase-btn" href="${sec.tase}" target="_blank" rel="noopener"
+           onclick="event.stopPropagation()">TASE ↗</a>
       </div>
     `;
     list.appendChild(row);
   });
 
-  document.getElementById('upCount').textContent   = up;
-  document.getElementById('downCount').textContent = down;
+  document.getElementById('upCount').textContent   = stocks ? up   : '—';
+  document.getElementById('downCount').textContent = stocks ? down : '—';
 }
 
-// ── MAIN FETCH ──────────────────────────────────────────────────────────────
-async function fetchAll() {
+// ── LOAD data.json ────────────────────────────────────────────────────────
+async function loadData() {
   const btn  = document.getElementById('refreshBtn');
   const spin = document.getElementById('spinIcon');
   btn.disabled = true;
   spin.classList.add('active');
   document.getElementById('errorBanner').style.display = 'none';
+  document.getElementById('staleBanner').style.display = 'none';
 
-  // Reset to loading state
-  SECURITIES.forEach(s => { delete quotes[s.id]; });
-  renderList();
+  try {
+    // cache-bust so we always get the latest version from GitHub Pages CDN
+    const res  = await fetch('./data.json?t=' + Date.now());
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
 
-  const results = await Promise.allSettled(
-    SECURITIES.map(async sec => {
-      const q = await fetchQuote(sec.yahoo);
-      quotes[sec.id] = q;
-      renderList();   // update UI as each one arrives
-    })
-  );
+    renderList(json.stocks || {});
 
-  const errors = results.filter(r => r.status === 'rejected').length;
-  SECURITIES.forEach((sec, i) => {
-    if (results[i].status === 'rejected') quotes[sec.id] = { error: true };
-  });
-  renderList();
+    if (json.updated) {
+      const d = new Date(json.updated);
+      const dateStr = d.toLocaleDateString('he-IL');
+      const timeStr = d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' });
+      document.getElementById('lastUpdate').textContent = `עודכן: ${dateStr} ⋅ ${timeStr} (ישראל)`;
 
-  if (errors > 0) {
-    const b = document.getElementById('errorBanner');
-    b.textContent = `⚠️ ${errors} מתוך ${SECURITIES.length} ניירות לא נטענו — ייתכן עיכוב בשרת. לחץ רענן לנסות שוב.`;
-    b.style.display = 'block';
+      // Warn if data is more than 30 minutes old
+      if (Date.now() - d.getTime() > 30 * 60 * 1000) {
+        document.getElementById('staleBanner').style.display = 'flex';
+      }
+    } else {
+      document.getElementById('lastUpdate').textContent = 'נתונים טרם עודכנו — המתן לעדכון הראשון';
+    }
+
+  } catch (e) {
+    console.error('loadData:', e);
+    document.getElementById('errorBanner').style.display = 'flex';
+    document.getElementById('lastUpdate').textContent = 'שגיאה בטעינה';
+    renderList(null);
   }
-
-  const now = new Date();
-  const t   = now.toLocaleTimeString('he-IL', { timeZone:'Asia/Jerusalem', hour:'2-digit', minute:'2-digit' });
-  document.getElementById('lastUpdate').textContent = `עודכן: ${now.toLocaleDateString('he-IL')} ⋅ ${t}`;
 
   btn.disabled = false;
   spin.classList.remove('active');
 }
 
-// Init
-renderList();
-fetchAll();
-setInterval(fetchAll, 5 * 60 * 1000);
+// Init — render skeletons immediately, then load data
+renderList(null);
+loadData();
+
+// Reload data.json every 5 minutes (new data arrives every 15 min from Actions)
+setInterval(loadData, 5 * 60 * 1000);
 </script>
 </body>
 </html>
